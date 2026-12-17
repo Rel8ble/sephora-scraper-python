@@ -30,7 +30,7 @@ run = client.actor("rel8ble/sephora-products-scraper").call(run_input={
     "minRating": "4",
     "maxItemsPerQuery": 50,
 })
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     print(p["brand"], "|", p["name"], "|", p["price"], p["currency"], "|", p["rating"], p["reviews"])
 ```
 

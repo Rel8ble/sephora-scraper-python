@@ -30,7 +30,7 @@ def fetch(args):
     if args.on_sale:
         run_input["onSaleOnly"] = True
     run = client.actor("rel8ble/sephora-products-scraper").call(run_input=run_input)
-    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    return list(client.dataset(run.default_dataset_id).iterate_items())
 
 
 def weighted_rating(rating, reviews, prior_mean, prior_weight=500):
